@@ -3,7 +3,12 @@
     "allow": [
       "Bash(npm install *)",
       "Bash(npm run *)",
-      "mcp__Claude_Preview__preview_start"
+      "mcp__Claude_Preview__preview_start",
+      "Bash(npx next *)",
+      "Bash(curl -s http://localhost:3001/)",
+      "Bash(node -e \"const {createServer} = require\\('http'\\); const next = require\\('next'\\); const app = next\\({dev:true}\\); app.prepare\\(\\).then\\(\\(\\) => console.log\\('OK'\\)\\).catch\\(e => console.error\\('ERR:', e.message\\)\\)\")",
+      "Bash(taskkill /F /IM node.exe)",
+      "PowerShell(Stop-Process -Name \"node\" -Force -ErrorAction SilentlyContinue)"
     ]
   }
 }

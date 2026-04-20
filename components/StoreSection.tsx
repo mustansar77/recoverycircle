@@ -1,36 +1,34 @@
 "use client";
 
 import { useState } from "react";
-import { ShoppingCart, Star, Coins, ArrowRight } from "lucide-react";
+import { ShoppingCart, Star, Coins } from "lucide-react";
 
 const products = [
   {
     id: 1,
     name: "Recovery Journey Mug",
     category: "Drinkware",
-    desc: "Start your morning with intention. This premium ceramic mug features an inspiring recovery message.",
+    desc: "Premium ceramic mug with an inspiring recovery message. Start your morning with intention.",
     price: 24.99,
     karmaPrice: 250,
     rating: 4.9,
     reviews: 128,
     emoji: "☕",
-    gradient: "from-amber-600/20 to-orange-600/20",
     badge: "Best Seller",
-    badgeColor: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+    badgeColor: "text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-900",
   },
   {
     id: 2,
     name: "Hope Horizon Tee",
     category: "Apparel",
-    desc: "Soft, breathable unisex T-shirt with our signature 'One Day at a Time' design. Available in all sizes.",
+    desc: "Soft, breathable unisex T-shirt with our 'One Day at a Time' design. All sizes available.",
     price: 34.99,
     karmaPrice: 350,
     rating: 4.8,
     reviews: 94,
     emoji: "👕",
-    gradient: "from-indigo-600/20 to-purple-600/20",
     badge: "New",
-    badgeColor: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
+    badgeColor: "text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border-indigo-200 dark:border-indigo-900",
   },
   {
     id: 3,
@@ -42,23 +40,21 @@ const products = [
     rating: 4.7,
     reviews: 62,
     emoji: "✒️",
-    gradient: "from-teal-600/20 to-cyan-600/20",
     badge: "Popular",
-    badgeColor: "text-teal-400 bg-teal-500/10 border-teal-500/20",
+    badgeColor: "text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/50 border-teal-200 dark:border-teal-900",
   },
   {
     id: 4,
     name: "Clarity Water Bottle",
     category: "Drinkware",
-    desc: "32oz insulated stainless steel bottle. Keep hydrated and inspired with daily affirmations on the side.",
+    desc: "32oz insulated stainless steel bottle with daily affirmations. Stay hydrated and inspired.",
     price: 42.99,
     karmaPrice: 430,
     rating: 4.9,
     reviews: 176,
     emoji: "🫙",
-    gradient: "from-blue-600/20 to-teal-600/20",
     badge: "Top Rated",
-    badgeColor: "text-blue-400 bg-blue-500/10 border-blue-500/20",
+    badgeColor: "text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border-blue-200 dark:border-blue-900",
   },
   {
     id: 5,
@@ -70,9 +66,8 @@ const products = [
     rating: 4.8,
     reviews: 83,
     emoji: "🧥",
-    gradient: "from-purple-600/20 to-pink-600/20",
     badge: "Fan Fave",
-    badgeColor: "text-purple-400 bg-purple-500/10 border-purple-500/20",
+    badgeColor: "text-purple-700 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/50 border-purple-200 dark:border-purple-900",
   },
   {
     id: 6,
@@ -84,163 +79,100 @@ const products = [
     rating: 5.0,
     reviews: 211,
     emoji: "📓",
-    gradient: "from-rose-600/20 to-orange-600/20",
     badge: "Community Pick",
-    badgeColor: "text-rose-400 bg-rose-500/10 border-rose-500/20",
+    badgeColor: "text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-900",
   },
 ];
 
 const categories = ["All", "Drinkware", "Apparel", "Accessories"];
 
 export default function StoreSection() {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [addedToCart, setAddedToCart] = useState<number | null>(null);
+  const [active, setActive] = useState("All");
+  const [added, setAdded] = useState<number | null>(null);
 
-  const filtered =
-    activeCategory === "All"
-      ? products
-      : products.filter((p) => p.category === activeCategory);
+  const list = active === "All" ? products : products.filter((p) => p.category === active);
 
-  const handleAddToCart = (id: number) => {
-    setAddedToCart(id);
-    setTimeout(() => setAddedToCart(null), 2000);
+  const addToCart = (id: number) => {
+    setAdded(id);
+    setTimeout(() => setAdded(null), 2000);
   };
 
   return (
-    <section id="store" className="relative py-28 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0a0f1e]/40 to-transparent" />
-      <div className="absolute top-0 right-0 w-96 h-96 bg-rose-600/5 rounded-full blur-3xl" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
+    <section id="store" className="py-24 bg-gray-50 dark:bg-slate-900/50">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="section-tag justify-center mx-auto">
-            <ShoppingCart size={14} /> Recovery Store
-          </div>
-          <h2 className="text-4xl xl:text-5xl font-black font-display leading-tight mb-5">
-            Wear your{" "}
-            <span className="gradient-text">recovery pride</span>
-          </h2>
-          <p className="text-slate-400 text-lg">
-            Quality merchandise that celebrates your journey. Use KarmaCoins or
-            pay directly — every purchase supports our community.
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="section-label">Recovery Store</span>
+          <h2 className="section-heading mb-4">Wear your recovery pride</h2>
+          <p className="section-sub">
+            Quality merchandise that celebrates your journey. Use KarmaCoins or pay directly.
           </p>
         </div>
 
         {/* Category filter */}
         <div className="flex flex-wrap justify-center gap-2 mb-10">
           {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
-                activeCategory === cat
-                  ? "bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-glow"
-                  : "glass border border-white/10 text-slate-400 hover:text-white hover:border-indigo-500/30"
-              }`}
-            >
+            <button key={cat} onClick={() => setActive(cat)}
+              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-150 ${
+                active === cat
+                  ? "bg-indigo-600 text-white"
+                  : "bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-400 hover:border-indigo-300 dark:hover:border-indigo-700"
+              }`}>
               {cat}
             </button>
           ))}
         </div>
 
-        {/* Products grid */}
+        {/* Product grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((product) => (
-            <div
-              key={product.id}
-              className="glass glass-hover rounded-3xl overflow-hidden border border-white/5 group flex flex-col"
-            >
-              {/* Product image area */}
-              <div
-                className={`h-52 bg-gradient-to-br ${product.gradient} flex items-center justify-center relative overflow-hidden`}
-              >
-                <div className="absolute inset-0 opacity-10">
-                  {Array.from({ length: 3 }).map((_, i) => (
-                    <div
-                      key={i}
-                      className="absolute rounded-full border border-white/30"
-                      style={{
-                        width: `${(i + 1) * 120}px`,
-                        height: `${(i + 1) * 120}px`,
-                        top: "50%",
-                        left: "50%",
-                        transform: "translate(-50%, -50%)",
-                      }}
-                    />
-                  ))}
-                </div>
-                <div className="relative text-8xl group-hover:scale-110 transition-transform duration-500">
-                  {product.emoji}
-                </div>
-                <div
-                  className={`absolute top-3 left-3 text-xs font-bold px-2.5 py-1 rounded-full border ${product.badgeColor}`}
-                >
-                  {product.badge}
-                </div>
+          {list.map((p) => (
+            <div key={p.id} className="card card-hover rounded-2xl overflow-hidden flex flex-col">
+              {/* Product image */}
+              <div className="h-44 bg-gray-50 dark:bg-slate-800 flex items-center justify-center
+                              border-b border-gray-100 dark:border-slate-700 relative">
+                <span className="text-7xl">{p.emoji}</span>
+                <span className={`absolute top-3 left-3 text-xs font-semibold px-2 py-1 rounded-full border ${p.badgeColor}`}>
+                  {p.badge}
+                </span>
               </div>
 
-              {/* Card content */}
-              <div className="p-6 flex flex-col flex-1">
-                <div className="text-xs text-slate-500 font-medium uppercase tracking-wider mb-1">
-                  {product.category}
+              <div className="p-5 flex flex-col flex-1">
+                <div className="text-xs text-gray-400 dark:text-slate-500 font-medium uppercase tracking-wider mb-1">
+                  {p.category}
                 </div>
-                <h3 className="text-lg font-bold font-display text-white mb-2">
-                  {product.name}
-                </h3>
-                <p className="text-sm text-slate-400 leading-relaxed mb-4 flex-1">
-                  {product.desc}
-                </p>
+                <h3 className="text-base font-bold text-gray-900 dark:text-white mb-1.5">{p.name}</h3>
+                <p className="text-sm text-gray-500 dark:text-slate-400 leading-relaxed mb-3 flex-1">{p.desc}</p>
 
-                {/* Rating */}
-                <div className="flex items-center gap-1.5 mb-4">
+                <div className="flex items-center gap-1.5 mb-3">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      size={13}
-                      className={
-                        i < Math.floor(product.rating)
-                          ? "text-amber-400 fill-amber-400"
-                          : "text-slate-600"
-                      }
-                    />
+                    <Star key={i} size={12}
+                      className={i < Math.floor(p.rating) ? "text-amber-400 fill-amber-400" : "text-gray-200 dark:text-slate-700"} />
                   ))}
-                  <span className="text-xs text-slate-500 ml-1">
-                    {product.rating} ({product.reviews})
+                  <span className="text-xs text-gray-400 dark:text-slate-500 ml-1">
+                    {p.rating} ({p.reviews})
                   </span>
                 </div>
 
-                {/* Price row */}
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex items-end justify-between mb-4">
                   <div>
-                    <div className="text-2xl font-black font-display text-white">
-                      ${product.price}
-                    </div>
-                    <div className="flex items-center gap-1 text-xs text-amber-400 mt-0.5">
-                      <Coins size={11} />
-                      <span>or {product.karmaPrice} KarmaCoins</span>
+                    <div className="text-xl font-bold text-gray-900 dark:text-white">${p.price}</div>
+                    <div className="flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400 mt-0.5">
+                      <Coins size={11} /> or {p.karmaPrice} KC
                     </div>
                   </div>
                 </div>
 
-                {/* Add to cart */}
-                <button
-                  onClick={() => handleAddToCart(product.id)}
-                  className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm transition-all duration-300 ${
-                    addedToCart === product.id
+                <button onClick={() => addToCart(p.id)}
+                  className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-lg
+                              font-semibold text-sm transition-all duration-200 ${
+                    added === p.id
                       ? "bg-emerald-500 text-white"
                       : "btn-primary"
-                  }`}
-                >
-                  {addedToCart === product.id ? (
-                    <>
-                      <span className="relative z-10">✓ Added to Cart!</span>
-                    </>
+                  }`}>
+                  {added === p.id ? (
+                    "✓ Added!"
                   ) : (
-                    <>
-                      <ShoppingCart size={16} className="relative z-10" />
-                      <span className="relative z-10">Add to Cart</span>
-                    </>
+                    <><ShoppingCart size={15} /> Add to Cart</>
                   )}
                 </button>
               </div>
@@ -248,12 +180,8 @@ export default function StoreSection() {
           ))}
         </div>
 
-        {/* Store CTA */}
-        <div className="mt-12 text-center">
-          <button className="btn-outline gap-2 px-8 py-3.5">
-            View All Products
-            <ArrowRight size={16} />
-          </button>
+        <div className="mt-10 text-center">
+          <button className="btn-outline px-8 py-2.5">View All Products</button>
         </div>
       </div>
     </section>

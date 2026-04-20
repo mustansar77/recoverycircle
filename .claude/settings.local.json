@@ -8,7 +8,11 @@
       "Bash(curl -s http://localhost:3001/)",
       "Bash(node -e \"const {createServer} = require\\('http'\\); const next = require\\('next'\\); const app = next\\({dev:true}\\); app.prepare\\(\\).then\\(\\(\\) => console.log\\('OK'\\)\\).catch\\(e => console.error\\('ERR:', e.message\\)\\)\")",
       "Bash(taskkill /F /IM node.exe)",
-      "PowerShell(Stop-Process -Name \"node\" -Force -ErrorAction SilentlyContinue)"
+      "PowerShell(Stop-Process -Name \"node\" -Force -ErrorAction SilentlyContinue)",
+      "WebSearch",
+      "Bash(npm view *)",
+      "Bash(node -e \"const v=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const arr=JSON.parse\\(v\\); const patch=arr.filter\\(x=>x.startsWith\\('15.3.'\\)\\).sort\\(\\(a,b\\)=>b.localeCompare\\(a,undefined,{numeric:true}\\)\\); console.log\\('Latest 15.3.x:', patch[0]\\); console.log\\('Latest 15.x:', arr.filter\\(x=>x.startsWith\\('15.'\\)\\).sort\\(\\(a,b\\)=>b.localeCompare\\(a,undefined,{numeric:true}\\)\\)[0]\\);\")",
+      "Bash(npm list *)"
     ]
   }
 }

@@ -129,9 +129,9 @@ export default function ServicesSection() {
         </div>
 
         <div className="mt-12 text-center">
-          <Link href="/signup" className="btn-primary px-8 py-3 text-base gap-2">
+          <a href="https://recoverycircleapp.vercel.app/login" className="btn-primary px-8 py-3 text-base gap-2">
             Start Free Today <ArrowRight size={16} />
-          </Link>
+          </a>
           <p className="mt-3 text-sm text-gray-400 dark:text-slate-500">No credit card required · Cancel anytime</p>
         </div>
       </div>

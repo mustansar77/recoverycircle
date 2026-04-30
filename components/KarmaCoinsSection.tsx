@@ -150,10 +150,11 @@ export default function KarmaCoinsSection() {
                 Sign up today and receive{" "}
                 <span className="text-amber-600 dark:text-amber-400 font-bold">100 free KarmaCoins</span>
               </div>
-              <button className="btn-primary text-xs py-2 px-5"
+              <a href="https://recoverycircleapp.vercel.app/login"
+                className="btn-primary text-xs py-2 px-5"
                 style={{ background: "linear-gradient(135deg,#f59e0b,#f97316)" }}>
                 Claim Free KarmaCoins
-              </button>
+              </a>
             </div>
           </div>
         </div>

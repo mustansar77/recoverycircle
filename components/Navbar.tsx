@@ -62,8 +62,8 @@ export default function Navbar() {
         {/* Right actions */}
         <div className="hidden lg:flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/login" className="btn-outline text-sm py-2 px-4">Sign In</Link>
-          <Link href="/signup" className="btn-primary text-sm py-2 px-4">Get Started</Link>
+          <a href="https://recoverycircleapp.vercel.app/login" className="btn-outline text-sm py-2 px-4">Sign In</a>
+          <a href="https://recoverycircleapp.vercel.app/login" className="btn-primary text-sm py-2 px-4">Get Started</a>
         </div>
 
         {/* Mobile */}
@@ -100,8 +100,8 @@ export default function Navbar() {
             ))}
           </div>
           <div className="flex flex-col gap-2 pt-3 border-t border-gray-100 dark:border-slate-800">
-            <Link href="/login" onClick={() => setOpen(false)} className="btn-outline w-full justify-center">Sign In</Link>
-            <Link href="/signup" onClick={() => setOpen(false)} className="btn-primary w-full justify-center">Get Started</Link>
+            <a href="https://recoverycircleapp.vercel.app/login" className="btn-outline w-full justify-center">Sign In</a>
+            <a href="https://recoverycircleapp.vercel.app/login" className="btn-primary w-full justify-center">Get Started</a>
           </div>
         </div>
       )}

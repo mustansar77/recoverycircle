@@ -154,9 +154,9 @@ export default function CertificationSection() {
 
         {/* CTA */}
         <div className="text-center">
-          <button className="btn-primary px-8 py-3 text-base gap-2">
+          <a href="https://recoverycircleapp.vercel.app/login" className="btn-primary px-8 py-3 text-base gap-2">
             Start Certification <ArrowRight size={16} />
-          </button>
+          </a>
           <p className="mt-3 text-sm text-gray-400 dark:text-slate-500">
             Begin at Level 1 — progress at your own pace
           </p>

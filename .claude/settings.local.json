@@ -12,7 +12,9 @@
       "WebSearch",
       "Bash(npm view *)",
       "Bash(node -e \"const v=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const arr=JSON.parse\\(v\\); const patch=arr.filter\\(x=>x.startsWith\\('15.3.'\\)\\).sort\\(\\(a,b\\)=>b.localeCompare\\(a,undefined,{numeric:true}\\)\\); console.log\\('Latest 15.3.x:', patch[0]\\); console.log\\('Latest 15.x:', arr.filter\\(x=>x.startsWith\\('15.'\\)\\).sort\\(\\(a,b\\)=>b.localeCompare\\(a,undefined,{numeric:true}\\)\\)[0]\\);\")",
-      "Bash(npm list *)"
+      "Bash(npm list *)",
+      "Bash(Remove-Item -Recurse -Force \"E:\\\\Company Project\\\\Apps By Claude\\\\recoverycircle\\\\.next\" -ErrorAction SilentlyContinue)",
+      "Bash(Write-Host \"Cache cleared\")"
     ]
   }
 }

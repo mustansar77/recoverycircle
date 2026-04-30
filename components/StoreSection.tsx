@@ -88,14 +88,11 @@ const categories = ["All", "Drinkware", "Apparel", "Accessories"];
 
 export default function StoreSection() {
   const [active, setActive] = useState("All");
-  const [added, setAdded] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
-  const list = active === "All" ? products : products.filter((p) => p.category === active);
-
-  const addToCart = (id: number) => {
-    setAdded(id);
-    setTimeout(() => setAdded(null), 2000);
-  };
+  const filtered = active === "All" ? products : products.filter((p) => p.category === active);
+  const list = showAll ? filtered : filtered.slice(0, 3);
+  const hasMore = filtered.length > 3;
 
   return (
     <section id="store" className="py-24 bg-gray-50 dark:bg-slate-900/50">
@@ -162,27 +159,25 @@ export default function StoreSection() {
                   </div>
                 </div>
 
-                <button onClick={() => addToCart(p.id)}
-                  className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-lg
-                              font-semibold text-sm transition-all duration-200 ${
-                    added === p.id
-                      ? "bg-emerald-500 text-white"
-                      : "btn-primary"
-                  }`}>
-                  {added === p.id ? (
-                    "✓ Added!"
-                  ) : (
-                    <><ShoppingCart size={15} /> Add to Cart</>
-                  )}
-                </button>
+                <a href="https://recoverycircleapp.vercel.app/login"
+                  className="w-full btn-primary flex items-center justify-center gap-2 py-2.5 rounded-lg font-semibold text-sm">
+                  <ShoppingCart size={15} /> Shop Now
+                </a>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-10 text-center">
-          <button className="btn-outline px-8 py-2.5">View All Products</button>
-        </div>
+        {hasMore && (
+          <div className="mt-10 text-center">
+            <button
+              onClick={() => setShowAll((v) => !v)}
+              className="btn-outline px-8 py-2.5"
+            >
+              {showAll ? "View Less Products" : "View More Products"}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

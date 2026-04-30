@@ -71,9 +71,19 @@ const avatarColors = [
 
 export default function ReviewsSection() {
   const [page, setPage] = useState(0);
+  const [fading, setFading] = useState(false);
   const perPage = 3;
   const total = Math.ceil(reviews.length / perPage);
   const visible = reviews.slice(page * perPage, page * perPage + perPage);
+
+  const changePage = (next: number) => {
+    if (fading || next === page) return;
+    setFading(true);
+    setTimeout(() => {
+      setPage(next);
+      setFading(false);
+    }, 220);
+  };
 
   return (
     <section id="reviews" className="py-24 bg-white dark:bg-slate-950">
@@ -103,7 +113,14 @@ export default function ReviewsSection() {
         </div>
 
         {/* Reviews grid */}
-        <div className="grid md:grid-cols-3 gap-5 mb-8">
+        <div
+          className="grid md:grid-cols-3 gap-5 mb-8 transition-all duration-220"
+          style={{
+            opacity: fading ? 0 : 1,
+            transform: fading ? "translateY(8px)" : "translateY(0)",
+            transition: "opacity 220ms ease, transform 220ms ease",
+          }}
+        >
           {visible.map((r, i) => (
             <div key={r.name} className="card card-hover rounded-xl p-5 flex flex-col">
               <div className="flex items-center gap-3 mb-3">
@@ -136,7 +153,7 @@ export default function ReviewsSection() {
 
         {/* Pagination */}
         <div className="flex items-center justify-center gap-3">
-          <button onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0}
+          <button onClick={() => changePage(Math.max(0, page - 1))} disabled={page === 0}
             className="w-8 h-8 rounded-full border border-gray-200 dark:border-slate-700
                        bg-white dark:bg-slate-900 text-gray-500 dark:text-slate-400
                        flex items-center justify-center hover:border-indigo-300 dark:hover:border-indigo-700
@@ -145,11 +162,11 @@ export default function ReviewsSection() {
           </button>
           <div className="flex gap-1.5">
             {Array.from({ length: total }).map((_, i) => (
-              <button key={i} onClick={() => setPage(i)}
+              <button key={i} onClick={() => changePage(i)}
                 className={`transition-all duration-200 rounded-full ${i === page ? "w-5 h-1.5 bg-indigo-600" : "w-1.5 h-1.5 bg-gray-300 dark:bg-slate-600"}`} />
             ))}
           </div>
-          <button onClick={() => setPage((p) => Math.min(total - 1, p + 1))} disabled={page === total - 1}
+          <button onClick={() => changePage(Math.min(total - 1, page + 1))} disabled={page === total - 1}
             className="w-8 h-8 rounded-full border border-gray-200 dark:border-slate-700
                        bg-white dark:bg-slate-900 text-gray-500 dark:text-slate-400
                        flex items-center justify-center hover:border-indigo-300 dark:hover:border-indigo-700

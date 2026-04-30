@@ -8,6 +8,7 @@ import StoreSection from "@/components/StoreSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import FloatingButtons from "@/components/FloatingButtons";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       <ReviewsSection />
       <ContactSection />
       <Footer />
+      <FloatingButtons />
     </main>
   );
 }
